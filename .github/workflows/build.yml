@@ -13,10 +13,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Extract zip file
+      - name: Extract and patch SettingsActivity.kt
         run: |
           rm -rf KeyFlow
-          unzip -o "*2.zip"
+          unzip -o "*.zip"
+          sed -i 's/Updater.currentBuild(this)/Updater.currentBuild(this@SettingsActivity)/g' KeyFlow/app/src/main/java/com/keyflow/keyboard/SettingsActivity.kt
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -38,3 +39,4 @@ jobs:
         with:
           name: KeyFlow-debug
           path: KeyFlow/app/build/outputs/apk/debug/*.apk
+
